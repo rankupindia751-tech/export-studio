@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Export Studio — Enterprise PDF Exporter for Confluence</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/mql8rtl4/image/upload/v1798495037/Modern_PDF_Export_App_Icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --primary: #0052cc;
+      --primary-hover: #0747a6;
+      --primary-soft: #deebff;
+      --dark: #091e42;
+      --success: #006644;
+      --success-bg: #e3fcef;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(9, 30, 66, 0.06);
+      --shadow-md: 0 10px 30px rgba(9, 30, 66, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      height: 32px;
+      width: 32px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--dark);
+      color: #ffffff !important;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+    }
+    .nav-cta:hover { background: #172b4d; }
+
+    .hero-wrap {
+      background:
+        radial-gradient(circle at 20% 0%, #eef4ff 0%, transparent 45%),
+        radial-gradient(circle at 80% 10%, #f1f5f9 0%, transparent 40%),
+        #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    h1 {
+      font-size: 46px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 82, 204, 0.24);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+      background: var(--surface);
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .check {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .mockup {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .mockup-top {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; }
+    .mockup-title { font-size: 12px; font-weight: 600; color: var(--subtle); }
+    .mockup-body { padding: 20px; }
+    .template-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: #fff;
+    }
+    .chip.active {
+      background: var(--primary-soft);
+      border-color: #b3d4ff;
+      color: var(--primary);
+    }
+    .doc-preview {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      background: #fafbfc;
+    }
+    .doc-header {
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+      margin-bottom: 14px;
+    }
+    .doc-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .doc-h {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .skeleton {
+      height: 8px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      margin-bottom: 8px;
+    }
+    .skeleton.short { width: 65%; }
+    .skeleton.med { width: 85%; }
+    .doc-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--dark);
+    }
+
+    .security-band {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 16px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .security-band h2 { color: #fff; margin-bottom: 12px; }
+    .security-band p { color: #cbd5e1; font-size: 15px; margin-bottom: 20px; }
+    .sec-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stat-val { font-size: 22px; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 24px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--subtle);
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 20px; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .security-band { grid-template-columns: 1fr; padding: 32px; }
+      h1 { font-size: 36px; }
+    }
+    @media (max-width: 640px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      h1 { font-size: 30px; }
+      .footer-links a { margin-left: 0; margin-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <img src="https://res.cloudinary.com/mql8rtl4/image/upload/v1798495037/Modern_PDF_Export_App_Icon.png" alt="Export Studio Logo" />
+        <span>Export Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a class="nav-cta" href="mailto:manjeshkns751@gmail.com">Contact Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <section class="hero">
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          BUILT ON ATLASSIAN FORGE
+        </div>
+        <h1>Turn Confluence Pages into Client-Ready PDFs</h1>
+        <p class="hero-sub">
+          Export Studio is a fast, zero-egress PDF exporter for Confluence Cloud. Apply 8 enterprise templates,
+          white-label branding, multi-page merging, and crisp vector printing in seconds.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#features">Explore Features</a>
+          <a class="btn btn-secondary" href="privacy.html">Privacy & Security</a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-item"><span class="check">✓</span> Zero external servers</span>
+          <span class="trust-item"><span class="check">✓</span> Read-only scopes</span>
+          <span class="trust-item"><span class="check">✓</span> Client-side rendering</span>
+        </div>
+      </div>
+
+      <div class="mockup" aria-label="Export Studio preview">
+        <div class="mockup-top">
+          <div class="dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="mockup-title">Export Studio · Confluence PDF</div>
+        </div>
+        <div class="mockup-body">
+          <div class="template-chips">
+            <span class="chip active">Client Report</span>
+            <span class="chip">Executive Brief</span>
+            <span class="chip">SOP</span>
+            <span class="chip">Board Deck</span>
+          </div>
+          <div class="doc-preview">
+            <div class="doc-header">
+              <div class="doc-kicker">Q4 Delivery Summary</div>
+              <div class="doc-h">Enterprise Architecture Spec</div>
+            </div>
+            <div class="skeleton"></div>
+            <div class="skeleton med"></div>
+            <div class="skeleton short"></div>
+            <div class="skeleton" style="margin-top:12px;"></div>
+            <div class="skeleton med"></div>
+            <div class="doc-footer">
+              <span>Cover · TOC · Watermark</span>
+              <span class="badge-ok">Ready to Export</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <div class="eyebrow">Capabilities</div>
+      <h2>Everything you need for polished Confluence PDFs</h2>
+      <p>Designed for teams that share reports, SOPs, proposals, and technical documentation outside Confluence.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-box">01</div>
+        <h3>8 Enterprise Templates</h3>
+        <p>Switch instantly between Client Report, Internal SOP, Executive Brief, Technical Spec, Legal/Policy, Meeting Notes, Board Deck (Landscape), and Sales Proposal.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">02</div>
+        <h3>White-Label Branding</h3>
+        <p>Add your company logo, custom accent colors, cover pages, Table of Contents, watermarks, and dynamic variables such as <code>{{date}}</code> and <code>{{brand}}</code>.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">03</div>
+        <h3>Custom Saved Presets</h3>
+        <p>Save your organization's preferred layout locally in the browser using <strong>+ Save Current</strong> so teammates can reuse consistent styling without external databases.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">04</div>
+        <h3>Multi-Page Merge & Reorder</h3>
+        <p>Select multiple pages from a Confluence space, filter quickly, and reorder sections with simple up/down controls before exporting one unified PDF.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">05</div>
+        <h3>Dual PDF Export Engine</h3>
+        <p>Download directly via <code>html2pdf.js</code> with table-row break protection, or use Vector Print for selectable text, Ctrl+F search, and clickable links.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">06</div>
+        <h3>Strict Zero-Egress Design</h3>
+        <p>Hosted completely on Atlassian Forge. Your pages, images, and attachments stay strictly inside your Confluence environment and browser session.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" style="padding-top: 0;">
+    <div class="security-band">
+      <div>
+        <h2>Built for security-conscious teams</h2>
+        <p>
+          Export Studio has no external backend servers, no third-party tracking APIs, and no outbound data transfers.
+          It uses only read-only Confluence scopes to render the pages you choose right in your browser.
+        </p>
+        <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+      </div>
+      <div class="sec-stats">
+        <div class="stat">
+          <div class="stat-val">0</div>
+          <div class="stat-lbl">External servers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">Read-only</div>
+          <div class="stat-lbl">Confluence scopes</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">Local</div>
+          <div class="stat-lbl">Browser rendering</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">Forge</div>
+          <div class="stat-lbl">Atlassian native</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="yr">2026</span> Export Studio by Manjesh Kumar. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:manjeshkns751@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const y = new Date().getFullYear();
+    document.getElementById("yr").textContent = y > 2026 ? "2026–" + y : "2026";
+  </script>
+</body>
+</html>

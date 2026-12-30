@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Export Studio for Confluence</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/mql8rtl4/image/upload/v1798495037/Modern_PDF_Export_App_Icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --primary: #0052cc;
+      --primary-soft: #deebff;
+      --dark: #091e42;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      height: 30px;
+      width: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .back-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    main {
+      max-width: 920px;
+      margin: 40px auto 64px;
+      padding: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(9, 30, 66, 0.05);
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 34px;
+      letter-spacing: -0.025em;
+      color: var(--dark);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .updated {
+      font-size: 13.5px;
+      color: var(--subtle);
+      margin-bottom: 28px;
+    }
+    .summary-box {
+      background: #f0f7ff;
+      border: 1px solid #cce0ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 32px;
+      color: #172b4d;
+      font-size: 14.5px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .mini-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+    .mini-card span {
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+    h2 {
+      font-size: 19px;
+      color: var(--dark);
+      margin-top: 30px;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    p, li {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    ul {
+      margin-left: 20px;
+      margin-bottom: 16px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--dark);
+    }
+    .contact-card {
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .contact-btn {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+    }
+    .contact-btn:hover { background: #0747a6; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    @media (max-width: 700px) {
+      main { margin: 20px 14px 40px; padding: 26px 20px; }
+      .summary-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <img src="https://res.cloudinary.com/mql8rtl4/image/upload/v1798495037/Modern_PDF_Export_App_Icon.png" alt="Export Studio Logo" />
+        <span>Export Studio</span>
+      </a>
+      <a class="back-link" href="index.html">← Back to Home</a>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow">Legal & Security</span>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective Date: December 30, 2026 · App: Export Studio for Confluence Cloud</p>
+
+    <div class="summary-box">
+      <strong>At a glance:</strong> Export Studio runs on Atlassian Forge with a zero-egress architecture.
+      We do not collect, transmit, sell, or store your Confluence content on any external server.
+    </div>
+
+    <div class="summary-grid">
+      <div class="mini-card">
+        <strong>No External Backend</strong>
+        <span>Runs inside Atlassian Forge</span>
+      </div>
+      <div class="mini-card">
+        <strong>No Tracking or Ads</strong>
+        <span>Zero third-party analytics</span>
+      </div>
+      <div class="mini-card">
+        <strong>Read-Only Scopes</strong>
+        <span>Minimum Confluence access</span>
+      </div>
+    </div>
+
+    <h2>1. Overview</h2>
+    <p>
+      This Privacy Policy explains how <strong>Export Studio</strong> ("the App"), developed by Manjesh Kumar,
+      handles information when you install and use it within Atlassian Confluence Cloud.
+    </p>
+
+    <h2>2. Data Collection & Processing</h2>
+    <p>Export Studio processes data strictly inside Atlassian's Forge runtime and your web browser:</p>
+    <ul>
+      <li><strong>No External Servers:</strong> The App does not make outbound requests to third-party APIs or external servers.</li>
+      <li><strong>Client-Side PDF Generation:</strong> HTML formatting, Base64 image inlining, and PDF rendering run locally in your browser session.</li>
+      <li><strong>Read-Only Access:</strong> The App requests only the minimum read-only Confluence permissions needed to retrieve selected pages, space lists, and attachments for export.</li>
+    </ul>
+
+    <h2>3. Local Storage (Preferences & Custom Templates)</h2>
+    <p>
+      To improve usability, Export Studio stores styling preferences (such as accent color, font choice,
+      margins, uploaded logo, and custom saved presets) in your browser's local storage (<code>localStorage</code>).
+      This data stays on your device and can be removed at any time by clearing your browser site data.
+    </p>
+
+    <h2>4. Data Sharing & Analytics</h2>
+    <p>
+      We do not integrate third-party analytics, advertising trackers, or marketing cookies. We do not share,
+      rent, or sell any user or workspace data.
+    </p>
+
+    <h2>5. Data Retention & Deletion</h2>
+    <p>
+      Because Export Studio does not store Confluence page content on external servers, uninstalling the App
+      from your Confluence site immediately revokes its access. Locally stored template preferences can be
+      cleared from your browser settings.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy periodically to reflect app updates or Atlassian Marketplace
+      requirements. Updates will be published on this page with a revised effective date.
+    </p>
+
+    <h2>7. Contact</h2>
+    <div class="contact-card">
+      <div>
+        <strong>Questions about privacy or security?</strong><br />
+        <span style="font-size: 13.5px; color: #64748b;">Reach out directly to Export Studio support.</span>
+      </div>
+      <a class="contact-btn" href="mailto:manjeshkns751@gmail.com">manjeshkns751@gmail.com</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <span id="yr">2026</span> Export Studio by Manjesh Kumar. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const y = new Date().getFullYear();
+    document.getElementById("yr").textContent = y > 2026 ? "2026–" + y : "2026";
+  </script>
+</body>
+</html>
